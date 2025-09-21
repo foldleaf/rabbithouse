@@ -8,10 +8,12 @@ const { date } = Astro.props;
 
 <time datetime={date.toISOString()}>
 	{
-		date.toLocaleDateString('en-us', {
+		// 格式按地区显示，en-us是日/月/年，zh-CN是年/月/日
+		// 'numeric'表示数字形式 9，'2-digit'表示两位数字形式 09，'short'表示简写形式 Sep
+		date.toLocaleDateString('zh-CN', {
 			year: 'numeric',
-			month: 'short',
-			day: 'numeric',
+			month: '2-digit',
+			day: '2-digit',
 		})
 	}
 </time>

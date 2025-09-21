@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+// import OfficialLink from "../../components/OfficialLink.astro";
+// import CharacterSelect from "../../components/CharacterSelect.astro";
+import AnimeSelect from "@/components/AnimeSelect.astro";
+import ActiveButton from "@/components/ActiveButton.astro"
+
+// import { Image } from "astro:assets";
+---
+
+<BaseLayout>
+  <div class="mt-8 col-start-6 col-end-20">
+    <div class="grid grid-cols-2">
+      <img
+        src="/anime/tv3.jpg"
+        alt=""
+        class="w-80 rounded-md border border-amber-400"
+      />
+      <div class="grid">
+        <div class="bg-amber-100 h-60 mb-1"></div>
+        <div class="grid grid-cols-4">
+          <!-- <div class="border w-20 h-8 rounded-2xl hover:bg-[#ddb6a7] hover:text-amber-50">
+            <p class="mt-1 mb-1 ml-1 mr-1 text-center justify-center">第1羽</p>
+          </div>
+           -->
+         <ActiveButton href="/anime/tv1" >第1羽</ActiveButton>
+          <ActiveButton href="/anime/tv1/02" >第2羽</ActiveButton>
+          <ActiveButton href="/anime/tv1/03" >第3羽</ActiveButton>
+          <ActiveButton href="/anime/tv1/04" >第4羽</ActiveButton>
+          <ActiveButton href="/anime/tv1/05" >第5羽</ActiveButton>
+          <ActiveButton href="/anime/tv1/06" >第6羽</ActiveButton>
+          <ActiveButton href="/anime/tv1/07" >第7羽</ActiveButton>
+          <ActiveButton href="/anime/tv1/08" >第8羽</ActiveButton>
+          <ActiveButton href="/anime/tv1/09" >第9羽</ActiveButton>
+          <ActiveButton href="/anime/tv1/10" >第10羽</ActiveButton>
+          <ActiveButton href="/anime/tv1/11" >第11羽</ActiveButton>
+          <ActiveButton href="/anime/tv1/12" >第12羽</ActiveButton>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-start-21 col-end-24 mt-8">
+    <AnimeSelect />
+  </div>
+</BaseLayout>

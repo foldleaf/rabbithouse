@@ -1,0 +1,92 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+
+// import Footer from "../components/Footer.astro";
+// import HomePage from "../components/HomePage.astro";
+// import Header from "../components/Header.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import HeaderLink from "../components/HeaderLink.astro";
+import House from "../assets/icons/house.svg";
+import Book from "../assets/icons/book-open.svg";
+import News from "../assets/icons/mails.svg";
+import TV from "../assets/icons/tv.svg";
+import CD from "../assets/icons/disc-3.svg";
+import Rabbit from "../assets/icons/rabbit.svg";
+import Coffee from "../assets/icons/coffee.svg";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  </head>
+  <body>
+    <main>
+      <!-- 24列 左2-5列 右8-23列 -->
+      <div class="grid grid-cols-24">
+        <!-- Left 固定不动 -->
+        <div class="col-start-2 col-span-3 h-screen sticky top-0">
+          <div class="flex flex-col items-center">
+            <img src="/logo_yoko.svg" class="mt-8" />
+
+            <div class="mt-12 grid gap-8 grid-rows-8 text-xl">
+              <HeaderLink href="/">
+                <div class="grid grid-cols-2 items-center rounded-md transition-colors duration-300 hover:bg-[#ddb6a7] hover:text-amber-50">
+                 
+                    <House class=" ml-2 mt-2 mb-2" />
+                    <p class=" mt-2 mr-2 mb-2">首页</p>
+                  
+                </div>
+              </HeaderLink>
+
+              <HeaderLink href="/news">
+                <div class="grid  grid-cols-2 items-center  rounded-md transition-colors duration-300 hover:bg-[#ddb6a7] hover:text-amber-50">
+                  <News class=" ml-2 mt-2 mb-2" />
+                  <p class=" mr-2 mt-2 mb-2">资讯</p>
+                </div>
+              </HeaderLink>
+
+              <HeaderLink href="/character">
+                <div class="grid  grid-cols-2 items-center  rounded-md transition-colors duration-300 hover:bg-[#ddb6a7] hover:text-amber-50">
+                  <Rabbit class=" ml-2 mt-2 mb-2"/>
+                  <p class=" mr-2 mt-2 mb-2">角色</p>
+                </div>
+              </HeaderLink>
+
+              <HeaderLink href="/anime">
+                <div class="grid  grid-cols-2 items-center  rounded-md transition-colors duration-300 hover:bg-[#ddb6a7] hover:text-amber-50">
+                  <TV class=" ml-2 mt-2 mb-2"/>
+                  <p class=" mr-2 mt-2 mb-2">动画</p>
+                </div>
+              </HeaderLink>
+
+              <HeaderLink href="/books">
+                <div class="grid  grid-cols-2 items-center  rounded-md transition-colors duration-300 hover:bg-[#ddb6a7] hover:text-amber-50">
+                  <Book class=" ml-2 mt-2 mb-2"/>
+                  <p class=" mr-2 mt-2 mb-2">书刊</p>
+                </div>
+              </HeaderLink>
+
+              <HeaderLink href="/goods">
+                <div class="grid  grid-cols-2 items-center  rounded-md transition-colors duration-300 hover:bg-[#ddb6a7] hover:text-amber-50">
+                  <CD class=" ml-2 mt-2 mb-2"/>
+                  <p class=" mr-2 mt-2 mb-2">周边</p>
+                </div>
+              </HeaderLink>
+
+              <HeaderLink href="/about">
+                <div class="grid  grid-cols-2 items-center  rounded-md transition-colors duration-300 hover:bg-[#ddb6a7] hover:text-amber-50">
+                  <Coffee class=" ml-2 mt-2 mb-2"/>
+                  <p class=" mr-2 mt-2 mb-2">关于</p>
+                </div>
+              </HeaderLink>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right -->
+        <slot />
+      </div>
+    </main>
+  </body>
+</html>

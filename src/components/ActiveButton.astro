@@ -1,0 +1,43 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"a">;
+
+const { href, class: className, ...props } = Astro.props;
+const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, "");
+const subpath = pathname.match(/[^\/]+/g);
+
+// 包含子路径
+// const isActive = href === "/" + pathname || href === "/" + (subpath?.[0] || "");
+// 不包含子路径
+const isActive = href === "/" + pathname ;
+---
+
+<a href={href} class:list={[className, { active: isActive }]} {...props}>
+  <p class="mt-1 mb-1 ml-1 mr-1 text-center justify-center">
+    <!-- <p>{href}</p>
+      <p>{pathname}</p>
+	  <p>{isActive}</p> -->
+    <slot />
+  </p>
+</a>
+
+<style>
+  @import "tailwindcss";
+  a {
+    @apply border w-24 h-8 rounded-2xl text-[#703016] hover:bg-[#ddb6a7] hover:text-amber-50 transition-colors duration-400;
+  }
+  a.active {
+    @apply border w-24 h-8 rounded-2xl bg-[#ddb6a7] text-amber-50;
+  }
+</style>
+<!-- <style>
+	a {
+		display: inline-block;
+		text-decoration: none;
+	}
+	a.active {
+		font-weight: bolder;
+		color: #64311E;
+	}
+</style> -->

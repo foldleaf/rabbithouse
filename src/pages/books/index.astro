@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ActiveButton from "@/components/ActiveButton.astro";
+// import Link from "@/assets/icons/external-link.svg";
+---
+
+<BaseLayout>
+  <div class="mt-8 col-start-7 col-end-20">
+    <!-- 13卷 -->
+    <a
+      href="https://www.dokidokivisual.com/comics/12531/"
+      class="grid grid-cols-12 rounded-md hover:bg-[#ddb6a7]"
+    >
+      <!-- 左图 -->
+
+      <img
+        src="/book/comic13.jpg"
+        class="col-span-4 h-auto rounded-md border border-amber-400 mt-6 ml-6 mb-6"
+      />
+      <!-- 右字 -->
+      <div class="col-start-5 col-end-13 mt-6 ml-12 mr-6">
+        <div class="grid grid-cols-1 gap-4 text-justify">
+          <p class="text-2xl font-bold">ご注文はうさぎですか？ 第13巻</p>
+          <p>Koi(著)</p>
+          <p>定価：1,100円（税込）　A5判</p>
+          <p>「新作アニメ制作中！」の大人気喫茶店日常4コマ、最新13巻が登場！</p>
+          <p>木組みの街では、今年もハロウィンの時期がやってきました…。</p>
+          <p>
+            すべてがかわいい世界で繰り広げられる、出会いと別れ、友情や成長、さまざまな交流をどうぞお楽しみに。
+          </p>
+          
+        </div>
+      </div>
+    </a>
+
+    <a
+      href="https://www.dokidokivisual.com/comics/12531/"
+      class="grid grid-cols-12 rounded-md hover:bg-[#ddb6a7]"
+    >
+      <!-- 左图 -->
+
+      <img
+        src="/book/comic13.jpg"
+        class="col-span-4 h-auto rounded-md border border-amber-400 mt-6 ml-6 mb-6"
+      />
+      <!-- 右字 -->
+      <div class="col-start-5 col-end-13 mt-6 ml-12 mr-6">
+        <div class="grid grid-cols-1 gap-4 text-justify">
+          <p class="text-2xl font-bold">ご注文はうさぎですか？ 第13巻</p>
+          <p>Koi(著)</p>
+          <p>定価：1,100円（税込）　A5判</p>
+          <p>「新作アニメ制作中！」の大人気喫茶店日常4コマ、最新13巻が登場！</p>
+          <p>木組みの街では、今年もハロウィンの時期がやってきました…。</p>
+          <p>
+            すべてがかわいい世界で繰り広げられる、出会いと別れ、友情や成長、さまざまな交流をどうぞお楽しみに。
+          </p>
+          
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-start-22 col-end-24 mt-8">
+    <div class="grid grid-cols-1 gap-4">
+      <ActiveButton href="/books">单行本</ActiveButton>
+      <ActiveButton href="/books/complete">完全版</ActiveButton>
+      <ActiveButton href="/books/albums">画集</ActiveButton>
+      <ActiveButton href="/anime/other">官方同人</ActiveButton>
+    </div>
+  </div>
+</BaseLayout>

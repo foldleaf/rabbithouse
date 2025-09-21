@@ -1,0 +1,56 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+// import BaseHead from '../../components/BaseHead.astro';
+// import Footer from '../../components/Footer.astro';
+import FormattedDate from "../../components/FormattedDate.astro";
+// import Header from '../../components/Header.astro';
+// import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import OfficialLink from "../../components/OfficialLink.astro";
+const posts = (await getCollection("news")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout>
+  <div class="col-start-6 col-end-21">
+    <div class="mt-4 grid grid-cols-12">
+      <ul class=" col-span-11">
+        {
+          posts.map((post) => (
+            <li class=" mt-4 group rounded-md border border-orange-200 transition-colors duration-300 ease-in-out hover:bg-[#ddb6a7] ">
+              <a href={`/news/${post.id}/`}>
+                <div class="grid grid-cols-12">
+                  <div class=" col-span-3 ml-2 mt-2 mb-2">
+                    {post.data.heroImage && (
+                      // 圆角 鼠标悬浮：图片x轴翻转
+                      <Image
+                        width={700}
+                        height={500}
+                        src={post.data.heroImage}
+                        alt=""
+                        class="rounded-md transition-transform duration-500 delay-50 ease-in-out group-hover:-scale-x-100 "
+                      />
+                    )}
+                  </div>
+
+                  <div class=" col-start-4 ml-6 mt-2 mr-6 col-end-13">
+                    <p class="date text-yellow-700 group-hover:text-amber-50">
+                      <FormattedDate date={post.data.pubDate} />
+                    </p>
+                    <h4 class="title mt-4 line-clamp-3 group-hover:text-amber-900">{post.data.title}</h4>
+                  </div>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-start-21 col-end-24">
+    <OfficialLink />
+  </div>
+</BaseLayout>
